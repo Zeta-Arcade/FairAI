@@ -20,7 +20,7 @@ namespace FairAI
     [BepInDependency(surfacedModID, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        private const string modGUID = "GoldenKitten.FairAI", modName = "Fair AI", modVersion = "1.3.8";
+        private const string modGUID = "GoldenKitten.FairAI", modName = "Fair AI", modVersion = "1.5.0";
 
         private Harmony harmony = new Harmony(modGUID);
 
