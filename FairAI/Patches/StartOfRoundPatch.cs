@@ -10,9 +10,9 @@ namespace FairAI.Patches
         public static void PatchStart(ref StartOfRound __instance)
         {
             //This happens at the end of waiting for entrance teleport spawn
-            if (!Plugin.itemList.SequenceEqual(Plugin.items) || Plugin.items.Count <= 0)
+            if (!Plugin.itemList.SequenceEqual(Plugin.items) || Plugin.items.Count == 0)
             {
-                Plugin.items = Resources.FindObjectsOfTypeAll(typeof(Item)).Cast<Item>().Where(i => i != null).ToList();
+                Plugin.items = Resources.FindObjectsOfTypeAll<Item>().ToList();
                 Plugin.itemList = Plugin.items;
             }
             Plugin.allHittablesMask = StartOfRound.Instance.collidersRoomMaskDefaultAndPlayers | 2621448 | Plugin.enemyMask;
@@ -22,16 +22,16 @@ namespace FairAI.Patches
                 "ImmortalAffected", // The key of the configuration option in the configuration file
                                              false, // The default value
                                              "If set to on/true immortal enemies will be targeted and trip off traps."); // Description
-                if (!(Plugin.enemies.Count <= 0))
+                if (!(Plugin.enemies.Count == 0))
                 {
                     if (!Plugin.GetBool("General", "ImmortalAffected"))
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null && e.canDie).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e.canDie).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                     else
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                 }
@@ -39,12 +39,12 @@ namespace FairAI.Patches
                 {
                     if (!Plugin.GetBool("General", "ImmortalAffected"))
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null && e.canDie).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null && e.canDie).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                     else
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                 }
@@ -172,7 +172,7 @@ namespace FairAI.Patches
         {
             if (Plugin.Can("CheckForPlayersInside"))
             {
-                if(__instance.shipIsLeaving)
+                if (__instance.shipIsLeaving)
                 {
                     Plugin.playersEnteredInside = false;
                 }
@@ -180,6 +180,16 @@ namespace FairAI.Patches
                 {
                     Plugin.playersEnteredInside = Plugin.IsAPlayerInsideDungeon();
                 }
+            }
+            if (__instance.shipHasLanded && !Plugin.roundHasStarted)
+            {
+                //Plugin.speeds = new System.Collections.Generic.Dictionary<string, float[]>();
+                Plugin.roundHasStarted = true;
+            }
+
+            if (__instance.shipIsLeaving)
+            {
+                Plugin.roundHasStarted = false;
             }
             //Plugin.ImmortalAffected();
         }

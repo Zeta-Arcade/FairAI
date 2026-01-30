@@ -7,12 +7,12 @@ namespace FairAI.Patches
 {
     internal class RoundManagerPatch
     {
-        public static void PatchStart(ref StartOfRound __instance)
+        public static void PatchStart(ref RoundManager __instance)
         {
             //This happens at the end of waiting for entrance teleport spawn
-            if (!Plugin.itemList.SequenceEqual(Plugin.items) || Plugin.items.Count <= 0)
+            if (!Plugin.itemList.SequenceEqual(Plugin.items) || Plugin.items.Count == 0)
             {
-                Plugin.items = Resources.FindObjectsOfTypeAll(typeof(Item)).Cast<Item>().Where(i => i != null).ToList();
+                Plugin.items = Resources.FindObjectsOfTypeAll<Item>().ToList();
                 Plugin.itemList = Plugin.items;
             }
             Plugin.allHittablesMask = StartOfRound.Instance.collidersRoomMaskDefaultAndPlayers | 2621448 | Plugin.enemyMask;
@@ -26,12 +26,12 @@ namespace FairAI.Patches
                 {
                     if (!Plugin.GetBool("General", "ImmortalAffected"))
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null && e.canDie).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null && e.canDie).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                     else
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                 }
@@ -39,12 +39,12 @@ namespace FairAI.Patches
                 {
                     if (!Plugin.GetBool("General", "ImmortalAffected"))
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null && e.canDie).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null && e.canDie).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                     else
                     {
-                        Plugin.enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null).ToList();
+                        Plugin.enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null).ToList();
                         Plugin.enemyList = Plugin.enemies;
                     }
                 }

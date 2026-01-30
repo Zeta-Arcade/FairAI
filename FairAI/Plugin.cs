@@ -20,7 +20,7 @@ namespace FairAI
     [BepInDependency(surfacedModID, BepInDependency.DependencyFlags.SoftDependency)]
     public class Plugin : BaseUnityPlugin
     {
-        private const string modGUID = "GoldenKitten.FairAI", modName = "Fair AI", modVersion = "1.5.0";
+        private const string modGUID = "GoldenKitten.FairAI", modName = "Fair AI", modVersion = "1.5.2";
 
         private Harmony harmony = new Harmony(modGUID);
 
@@ -48,6 +48,8 @@ namespace FairAI
         public static int wallsAndEnemyLayerMask = 524288;
         public static int enemyMask = (1 << 19);
         public static int allHittablesMask;
+
+        public static bool roundHasStarted = false;
 
         static float onMeshThreshold = 3;
 
@@ -82,9 +84,9 @@ namespace FairAI
 
         public static void ImmortalAffected()
         {
-            if(!GetBool("General", "ImmortalAffected"))
+            if (!GetBool("General", "ImmortalAffected"))
             {
-                enemies = Resources.FindObjectsOfTypeAll(typeof(EnemyType)).Cast<EnemyType>().Where(e => e != null && e.canDie).ToList();
+                enemies = Resources.FindObjectsOfTypeAll<EnemyType>().Where(e => e != null && e.canDie).ToList();
             }
         }
 
